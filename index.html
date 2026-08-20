@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Seminários VII, cronograma de aulas</title>
-<meta name="description" content="Cronograma de aulas de Seminários VII, turnos matutino e noturno, de agosto a dezembro de 2026.">
+<title>Seminários VI, cronograma de aulas</title>
+<meta name="description" content="Cronograma de aulas de Seminários VI, de agosto a dezembro de 2026, com o diagnóstico como produto final.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -18,6 +18,7 @@
   --muted:#5f6f74;
   --faint:#8b9a9c;
   --on-c:#ffffff;
+  /* padrão de cores compartilhado entre os cronogramas */
   --c-entrega:#a80c2e;
   --c-metodo:#1057c9;
   --c-campo:#0b7a38;
@@ -82,22 +83,9 @@ h1{
   font-size:clamp(34px,7vw,58px);line-height:.98;letter-spacing:-.025em;margin:0 0 18px;
 }
 
-.turnos{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
-.turno{
-  font:500 14px/1 "Instrument Sans",sans-serif;
-  border:1px solid var(--rule);background:transparent;color:var(--ink);
-  border-radius:2px;padding:11px 15px;cursor:pointer;
-  display:inline-flex;align-items:baseline;gap:8px;
-  transition:border-color .15s,background .15s;
-}
-.turno small{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--faint);letter-spacing:.06em}
-.turno:hover{border-color:var(--ink)}
-.turno:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.turno[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:600}
-.turno[aria-pressed="true"] small{color:var(--paper);opacity:.7}
-
 .legenda{
-  display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 26px;
+  display:flex;flex-wrap:wrap;gap:8px 18px;
+  margin:0 0 34px;padding-top:20px;border-top:1px solid var(--rule);
 }
 .legenda span{
   display:flex;align-items:center;gap:7px;
@@ -105,10 +93,6 @@ h1{
   text-transform:uppercase;color:var(--muted);
 }
 .legenda i{width:10px;height:10px;border-radius:50%;display:block}
-.nota-turno{
-  margin:0 0 34px;padding-top:20px;border-top:1px solid var(--rule);
-  font-size:14px;color:var(--muted);max-width:62ch;
-}
 
 .aula{
   display:grid;grid-template-columns:120px 1fr;gap:26px;align-items:start;
@@ -117,17 +101,16 @@ h1{
 .aula:last-of-type{border-bottom:1px solid var(--rule)}
 .data{font-family:"IBM Plex Mono",monospace;line-height:1.35}
 .data .d{font-size:20px;font-weight:500;display:block;letter-spacing:-.02em;color:var(--c,var(--ink))}
-.data .semana{font-size:11px;color:var(--faint);display:block;margin-top:2px;text-transform:lowercase}
+.data .semana{font-size:11px;color:var(--faint);display:block;margin-top:2px}
 .titulo{font-size:16px;color:var(--ink);margin:0;line-height:1.45}
 .marcas{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .marca{
   font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;
   text-transform:uppercase;padding:4px 8px;border-radius:2px;display:inline-block;
-  border:1px solid;
+  color:var(--c);border:1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  background:color-mix(in srgb, var(--c) 9%, transparent);
 }
-.marca{color:var(--c);border-color:color-mix(in srgb, var(--c) 45%, transparent);background:color-mix(in srgb, var(--c) 9%, transparent)}
 .m-proxima{color:var(--on-c);background:var(--ink);border-color:var(--ink)}
-.m-lab{color:var(--muted);border-color:var(--rule);background:transparent}
 
 .aula[data-tipo="entrega"]{--c:var(--c-entrega)}
 .aula[data-tipo="metodo"]{--c:var(--c-metodo)}
@@ -139,7 +122,8 @@ h1{
 .aula[data-tipo="semaula"] .titulo{font-style:italic}
 .aula.proxima{position:relative}
 .aula.proxima::before{
-  content:"";position:absolute;left:-16px;top:20px;bottom:20px;width:3px;background:var(--c,var(--ink));border-radius:2px;
+  content:"";position:absolute;left:-16px;top:20px;bottom:20px;width:3px;
+  background:var(--c,var(--ink));border-radius:2px;
 }
 
 footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);font-size:13px;color:var(--faint)}
@@ -155,7 +139,7 @@ footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);font-si
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
   body{background:#fff;color:#000}
-  .tema,.turnos{display:none}
+  .tema{display:none}
   .aula{break-inside:avoid}
 }
 </style>
@@ -164,7 +148,7 @@ footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);font-si
 <div class="wrap">
 <header>
   <div class="topo">
-    <p class="eyebrow">Seminários VII</p>
+    <p class="eyebrow">Seminários VI</p>
     <button class="tema" id="tema" type="button">Tema claro</button>
   </div>
 
@@ -175,8 +159,8 @@ footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);font-si
       <li><span class="seg"></span><span class="num">III</span></li>
       <li><span class="seg"></span><span class="num">IV</span></li>
       <li><span class="seg"></span><span class="num">V</span></li>
-      <li><span class="seg"></span><span class="num">VI</span></li>
-      <li aria-current="step"><span class="seg"></span><span class="num">VII</span><span class="aqui">você está aqui</span></li>
+      <li aria-current="step"><span class="seg"></span><span class="num">VI</span><span class="aqui">você está aqui</span></li>
+      <li><span class="seg"></span><span class="num">VII</span></li>
       <li><span class="seg"></span><span class="num">VIII</span></li>
     </ol>
   </nav>
@@ -184,15 +168,9 @@ footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);font-si
   <h1>Cronograma<br>de aulas</h1>
 </header>
 
-<div class="turnos" role="group" aria-label="Turno">
-  <button class="turno" type="button" data-turno="mat" aria-pressed="true">Matutino <small>quintas</small></button>
-  <button class="turno" type="button" data-turno="not" aria-pressed="false">Noturno <small>segundas</small></button>
-</div>
-<p class="nota-turno" id="nota-turno"></p>
-
 <div class="legenda">
-  <span><i style="background:var(--c-metodo)"></i>Minicurso</span>
   <span><i style="background:var(--c-campo)"></i>Campo</span>
+  <span><i style="background:var(--c-metodo)"></i>Método</span>
   <span><i style="background:var(--c-analise)"></i>Análise</span>
   <span><i style="background:var(--c-entrega)"></i>Entrega</span>
   <span><i style="background:var(--c-semaula)"></i>Sem aula</span>
@@ -201,65 +179,40 @@ footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--rule);font-si
 <main id="aulas"></main>
 
 <footer>
-  <p>A escolha de turno e de tema fica salva neste navegador.</p>
+  <p>A escolha de tema fica salva neste navegador.</p>
 </footer>
 </div>
 
 <script>
-/* Aulas de cada turno, com data, título e tipo já definidos por linha.
-   lab:true marca as aulas no laboratório. */
-const AULAS = {
-  mat: [
-    { data:"06/08", t:"Alinhamentos iniciais sobre extensão" },
-    { data:"13/08", t:"Orientação da análise conjuntural" },
-    { data:"20/08", t:"Orientação da análise conjuntural" },
-    { data:"27/08", t:"Questionário, perguntas por grupo" },
-    { data:"03/09", t:"Minicurso e entrega do desenho de pesquisa", tipo:"entrega" },
-    { data:"10/09", t:"Minicurso", tipo:"metodo" },
-    { data:"17/09", t:"Minicurso", tipo:"metodo" },
-    { data:"24/09", t:"Pré-teste" },
-    { data:"01/10", t:"Aplicação do questionário", tipo:"campo" },
-    { data:"08/10", t:"MINIONU, não haverá aula presencial, relato de trabalho por escrito", tipo:"semaula" },
-    { data:"15/10", t:"Análise dos dados do questionário e orientação para análise conjuntural", tipo:"analise", lab:true },
-    { data:"22/10", t:"Entrega da versão preliminar da análise conjuntural", tipo:"entrega" },
-    { data:"29/10", t:"Análise dos dados do questionário e orientação para análise conjuntural", tipo:"analise", lab:true },
-    { data:"05/11", t:"Análise dos dados do questionário e orientação para análise conjuntural", tipo:"analise", lab:true },
-    { data:"12/11", t:"Análise dos dados do questionário e orientação para análise conjuntural", tipo:"analise", lab:true },
-    { data:"19/11", t:"Entrega da versão final da análise conjuntural", tipo:"entrega" },
-    { data:"26/11", t:"Dúvidas e questões" },
-    { data:"03/12", t:"Encerramento e alinhamentos finais" }
-  ],
-  not: [
-    { data:"03/08", t:"Alinhamentos iniciais sobre extensão" },
-    { data:"10/08", t:"Feedback dos desenhos de pesquisa realizados no semestre passado" },
-    { data:"17/08", t:"Entrega da turma de 10 perguntas sobre ODS e ODS 5" },
-    { data:"24/08", t:"Entrega dos grupos de 10 perguntas específicas do desenho de pesquisa e pré-teste em sala" },
-    { data:"31/08", t:"Entrega da primeira versão da análise conjuntural", tipo:"entrega" },
-    { data:"07/09", t:"Feriado, Independência", tipo:"semaula" },
-    { data:"14/09", t:"Entrega da versão final do questionário", tipo:"entrega" },
-    { data:"21/09", t:"Orientação da análise conjuntural" },
-    { data:"28/09", t:"Aplicação do questionário", tipo:"campo" },
-    { data:"05/10", t:"Análise dos dados do questionário, retomada do trabalho com R", tipo:"analise" },
-    { data:"12/10", t:"Feriado, Nossa Senhora Aparecida", tipo:"semaula" },
-    { data:"19/10", t:"MINIONU, não haverá aula presencial", tipo:"semaula" },
-    { data:"26/10", t:"Orientação sobre análise conjuntural" },
-    { data:"02/11", t:"Feriado, Finados", tipo:"semaula" },
-    { data:"09/11", t:"Análise dos dados do questionário e orientação para análise conjuntural", tipo:"analise" },
-    { data:"16/11", t:"Análise dos dados do questionário e orientação para análise conjuntural", tipo:"analise" },
-    { data:"23/11", t:"Entrega da versão final da análise conjuntural", tipo:"entrega" },
-    { data:"30/11", t:"Mapeamento de possíveis intervenções" }
-  ]
-};
+/* tipo define a cor e a etiqueta. Os tipos são os mesmos nos três cronogramas:
+   campo, metodo, analise, entrega, semaula. */
+const AULAS = [
+  { data:"04/08", t:"Alinhamentos iniciais sobre extensão" },
+  { data:"11/08", t:"Mapeamento de grupos vulneráveis, critérios, fontes e recorte territorial" },
+  { data:"18/08", t:"Escolha dos grupos, justificativas e alinhamentos" },
+  { data:"25/08", t:"Discussão sobre instrumentos de pesquisa", tipo:"metodo" },
+  { data:"01/09", t:"Minicurso, 1 de 3", tipo:"metodo" },
+  { data:"08/09", t:"Minicurso, 2 de 3", tipo:"metodo" },
+  { data:"15/09", t:"Minicurso, 3 de 3", tipo:"metodo" },
+  { data:"22/09", t:"Alinhamentos para ida a campo" },
+  { data:"29/09", t:"Primeira ida a campo, conhecer o grupo, 1 de 2", tipo:"campo" },
+  { data:"06/10", t:"Primeira ida a campo, conhecer o grupo, 2 de 2", tipo:"campo" },
+  { data:"13/10", t:"MINIONU, não haverá aula", tipo:"semaula" },
+  { data:"20/10", t:"Orientação sobre os desenhos de pesquisa, 1 de 2", tipo:"metodo" },
+  { data:"27/10", t:"Orientação sobre os desenhos de pesquisa, 2 de 2", tipo:"metodo" },
+  { data:"03/11", t:"Segunda ida a campo, aplicação do instrumento de pesquisa, 1 de 2", tipo:"campo" },
+  { data:"10/11", t:"Segunda ida a campo, aplicação do instrumento de pesquisa, 2 de 2", tipo:"campo" },
+  { data:"17/11", t:"Tratamento do material coletado, análise e escrita do diagnóstico", tipo:"analise" },
+  { data:"24/11", t:"Tratamento do material coletado, análise e escrita do diagnóstico", tipo:"analise" },
+  { data:"01/12", t:"Entrega do diagnóstico", tipo:"entrega" }
+];
 
 const ETIQUETA = {
-  metodo:"Minicurso", campo:"Campo", analise:"Análise",
+  campo:"Campo", metodo:"Método", analise:"Análise",
   entrega:"Entrega", semaula:"Sem aula"
 };
 
-const CHAVE = "seminarios7";
-let turno = "mat";
-try { turno = localStorage.getItem(CHAVE + "-turno") || "mat"; } catch (e) {}
-
+const CHAVE = "seminarios6";
 const hoje = new Date();
 hoje.setHours(0,0,0,0);
 
@@ -269,43 +222,25 @@ function paraData(d){
 }
 
 function montar(){
-  const alvo = document.getElementById("aulas");
-  const semana = turno === "mat" ? "quinta" : "segunda";
-  const linhas = AULAS[turno];
-
   let proxima = -1;
-  linhas.forEach((l, i) => {
-    if (proxima === -1 && l.tipo !== "semaula" && paraData(l.data) >= hoje) proxima = i;
+  AULAS.forEach((a, i) => {
+    if (proxima === -1 && a.tipo !== "semaula" && paraData(a.data) >= hoje) proxima = i;
   });
 
-  alvo.innerHTML = linhas.map((l, i) => {
+  document.getElementById("aulas").innerHTML = AULAS.map((a, i) => {
     const marcas = [];
     if (i === proxima) marcas.push('<span class="marca m-proxima">Próxima aula</span>');
-    if (l.tipo) marcas.push('<span class="marca">' + ETIQUETA[l.tipo] + '</span>');
-    if (l.lab) marcas.push('<span class="marca m-lab">Laboratório</span>');
+    if (a.tipo) marcas.push('<span class="marca">' + ETIQUETA[a.tipo] + '</span>');
 
     return '<section class="aula' + (i === proxima ? ' proxima' : '') + '"' +
-      (l.tipo ? ' data-tipo="' + l.tipo + '"' : '') + '>' +
-      '<div class="data"><span class="d">' + l.data + '</span>' +
-      '<span class="semana">' + semana + '</span></div>' +
-      '<div><p class="titulo">' + l.t + '</p>' +
+      (a.tipo ? ' data-tipo="' + a.tipo + '"' : '') + '>' +
+      '<div class="data"><span class="d">' + a.data + '</span>' +
+      '<span class="semana">terça</span></div>' +
+      '<div><p class="titulo">' + a.t + '</p>' +
       '<div class="marcas">' + marcas.join("") + '</div>' +
       '</div></section>';
   }).join("");
-
-  document.getElementById("nota-turno").textContent = turno === "mat"
-    ? "Turno matutino, aulas às quintas-feiras, de 06/08 a 03/12. O minicurso ocupa três encontros em setembro e as aulas de análise do questionário acontecem no laboratório."
-    : "Turno noturno, aulas às segundas-feiras, de 03/08 a 30/11. Três segundas caem em feriado nacional.";
-
-  document.querySelectorAll(".turno").forEach(b =>
-    b.setAttribute("aria-pressed", b.dataset.turno === turno));
 }
-
-document.querySelectorAll(".turno").forEach(b => b.addEventListener("click", () => {
-  turno = b.dataset.turno;
-  try { localStorage.setItem(CHAVE + "-turno", turno); } catch (e) {}
-  montar();
-}));
 
 const btnTema = document.getElementById("tema");
 function aplicarTema(t){
